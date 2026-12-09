@@ -112,6 +112,11 @@ export default function UserMenu({ currentUser }: UserMenuProps) {
             {currentUser ? (
               <>
                 <MenuItem
+                  onClick={() => router.push("/dashboard")}
+                  label="Dashboard"
+                />
+
+                <MenuItem
                   onClick={() => router.push("/trips")}
                   label="My trips"
                 />
