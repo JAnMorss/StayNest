@@ -535,8 +535,8 @@ function DashboardHeader({
   badgeLabel: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-500 via-rose-500 to-orange-400 px-6 py-8 text-white shadow-lg shadow-rose-200/50 sm:px-10 sm:py-10">
-      <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border-[40px] border-white/10" />
+    <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-500 via-rose-500 to-orange-400 px-6 py-8 text-white shadow-lg shadow-rose-200/50 sm:px-10 sm:py-10">
+      <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border-40 border-white/10" />
       <div className="pointer-events-none absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-white/10" />
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
