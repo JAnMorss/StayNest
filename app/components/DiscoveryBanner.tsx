@@ -14,16 +14,16 @@ export default function DiscoveryBanner() {
         relative
         isolate
         flex
-        min-h-[420px]
+        min-h-105
         items-center
         overflow-hidden
-        rounded-[32px]
+        rounded-4xl
         bg-neutral-900
         px-6
         py-12
         shadow-xl
         sm:px-10
-        md:min-h-[460px]
+        md:min-h-115
         md:px-14
       "
     >
