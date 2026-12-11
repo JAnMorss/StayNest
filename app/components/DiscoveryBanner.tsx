@@ -113,7 +113,7 @@ export default function DiscoveryBanner() {
 
       <div
         aria-hidden="true"
-        className="relative min-h-[230px] overflow-hidden sm:min-h-[280px] md:min-h-[360px]"
+        className="relative min-h-57.5 overflow-hidden sm:min-h-70 md:min-h-90"
       >
         <Image
           src="/images/Sunset_mountain_landscape.jpg"
