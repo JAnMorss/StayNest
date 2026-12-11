@@ -36,8 +36,8 @@ export default function DiscoveryBanner() {
           sizes="100vw"
           className="object-cover object-[center_58%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/50 to-neutral-950/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/45 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-neutral-950/85 via-neutral-950/50 to-neutral-950/10" />
+        <div className="absolute inset-0 bg-linear-to-t from-neutral-950/45 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-2xl py-8">
