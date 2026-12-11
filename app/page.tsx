@@ -1,6 +1,7 @@
 import { listListings } from "@/server/api/listings/listing";
 import ClientOnly from "./components/ClientOnly";
 import Container from "./components/Container";
+import DiscoveryBanner from "./components/DiscoveryBanner";
 import EmptyState from "./components/EmptyState";
 import ListingCard from "./components/listings/ListingCard";
 import {
@@ -145,36 +146,30 @@ export default async function Home({
   const response = await listListings<unknown>();
   const listings = filterListings(getListings(response), params);
 
-  if (listings.length === 0) {
-    return (
-      <ClientOnly>
-        <EmptyState showReset />
-      </ClientOnly>
-    );
-  }
-
   return (
     <ClientOnly>
       <Container>
-        <div className="
-          pt-24
-          grid
-          grid-cols-1
-          sm:grid-cols-2
-          md:grid-cols-3
-          lg:grid-cols-4
-          xl:grid-cols-5
-          2xl:grid-cols-6
-          gap-8
-        ">
-          {listings.map((listing) => {
-            return (
-              <ListingCard
-                key={listing.id}
-                data={listing}
-              />
-            );
-          })}
+        <div className="pt-24">
+          <DiscoveryBanner />
+          {listings.length === 0 ? (
+            <EmptyState showReset />
+          ) : (
+            <div className="
+              mt-10
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              md:grid-cols-3
+              lg:grid-cols-4
+              xl:grid-cols-5
+              2xl:grid-cols-6
+              gap-8
+            ">
+              {listings.map((listing) => (
+                <ListingCard key={listing.id} data={listing} />
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </ClientOnly>
