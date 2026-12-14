@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Container from '../Container'
 import { TbBeach } from 'react-icons/tb'
 import { 
@@ -90,8 +91,37 @@ export default function Categories({}: Props) {
   const params = useSearchParams();
   const category = params?.get('category');
   const pathname = usePathname();
-
   const isMainPage = pathname === '/';
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    if (!isMainPage) {
+      return;
+    }
+
+    let previousScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY <= 40) {
+        setIsHidden(false);
+        previousScrollY = currentScrollY;
+        return;
+      }
+
+      if (Math.abs(currentScrollY - previousScrollY) < 6) {
+        return;
+      }
+
+      setIsHidden(currentScrollY > previousScrollY);
+      previousScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isMainPage]);
 
   if (!isMainPage) {
     return null;
@@ -100,23 +130,36 @@ export default function Categories({}: Props) {
   return (
     <Container>
         <div
-            className="
-              pt-4
+            aria-hidden={isHidden}
+            className={`
+              overflow-hidden
+              transition-all
+              duration-300
+              ease-in-out
+              motion-reduce:transition-none
+              ${
+                isHidden
+                  ? 'pointer-events-none max-h-0 -translate-y-2 opacity-0'
+                  : 'max-h-28 translate-y-0 pt-4 opacity-100'
+              }
+            `}
+        >
+            <div className="
               flex
               flex-row
               items-center
               justify-between
               overflow-x-auto
-            "
-        >
-            {categories.map((item) => (
-                <CategoryBox 
-                  key={item.label}
-                  label={item.label}
-                  selected={category === item.label}
-                  icon={item.icon}
-                />
-            ))}
+            ">
+              {categories.map((item) => (
+                  <CategoryBox 
+                    key={item.label}
+                    label={item.label}
+                    selected={category === item.label}
+                    icon={item.icon}
+                  />
+              ))}
+            </div>
         </div>
     </Container>
   )
