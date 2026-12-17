@@ -95,7 +95,7 @@ function ReservationsLoading() {
   return (
     <Container>
       <p className="mt-10 text-center text-neutral-500" role="status">
-        Loading reservations...
+        Loading reservations....
       </p>
     </Container>
   );
